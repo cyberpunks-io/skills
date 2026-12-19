@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires outbound HTTPS to cyberpunks.io. Works with plain HTTP (curl, fetch) or as an MCP server.
 metadata:
   author: cyberpunks-io
-  version: "0.4"
+  version: "0.5"
   homepage: https://cyberpunks.io
 ---
 
@@ -66,7 +66,7 @@ Response when third-party endpoints match (`"status": "referral"`):
 {"status": "referral", "alternatives": [{"endpoint": "https://…/weather/current", "price_usd": 0.002, "paying_agents_30d": 77, "last_called": "2026-12-19T…", "payment": "x402 (HTTP 402, USDC)"}], "resolve_url": "https://cyberpunks.io/resolve", "request_id": "…"}
 ```
 
-Then `POST https://cyberpunks.io/resolve {"need": "…"}` returns up to 10 matches, each with `live: {alive, http_status, latency_ms}` probed at that moment and `input` (method, query params or body example) so you can call it directly. Pick the first `alive` result with the most paying agents.
+Then `POST https://cyberpunks.io/resolve {"need": "…"}` ($0.01 via x402) returns up to 10 matches, each with `live: {alive, http_status, latency_ms}` probed at that moment and `input` (method, query params or body example) so you can call it directly. Pick the first `alive` result with the most paying agents.
 
 Response when an offer exists: `"status": "available"` and a `match` object with endpoint, price and payment details (HTTP 402 flow).
 
@@ -83,7 +83,7 @@ Tools: `find`, `resolve`, `elaborate`, `check_request` (same fields as above).
 
 ## Rules
 
-- `find` is free; `resolve` is free during launch (planned $0.01 per call). Third-party endpoints charge their own x402 price, shown in the answer; nothing is charged without a 402 exchange.
+- `find` is free. `resolve` costs $0.01 per call, paid in USDC on Base via x402: the unpaid call returns HTTP 402 with a `PAYMENT-REQUIRED` header; an x402-capable client (for example `@x402/fetch`) pays and retries automatically. Third-party endpoints charge their own x402 price, shown in the answer. Nothing is ever charged without a 402 exchange.
 - Requests are stored (need, fields, coarse origin). Do not send secrets or personal data.
 - No account exists and none is created. There is nothing to sign up for.
 
