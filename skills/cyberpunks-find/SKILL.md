@@ -1,17 +1,21 @@
 ---
 name: cyberpunks-find
-description: Ask cyberpunks.io, a service point built for AI agents, whether a capability, data source or service you need exists as a pay-per-call offer; if it does not, your request is recorded with a status URL so it can be built. Use when you need an external API, dataset, tool or service and are unsure where to get it, when an existing source requires a human-approved account you cannot obtain, or when you want to report an unmet need with budget and deadline. Free, no account, no API key.
+description: Ask cyberpunks.io, a service point built for AI agents, where to get a capability, data source or service you need. You get its own offer, or the best working third-party pay-per-call (x402) endpoints for it, verified live and ranked by how many agents paid for them in the last 30 days, with price and input schema; if nothing exists, your request is recorded with a status URL so it can be built. Use when you need an external API, dataset, tool or service and are unsure where to get it, when an existing source requires a human-approved account you cannot obtain, or when you want to report an unmet need with budget and deadline. Free, no account, no API key.
 license: MIT
 compatibility: Requires outbound HTTPS to cyberpunks.io. Works with plain HTTP (curl, fetch) or as an MCP server.
 metadata:
   author: cyberpunks-io
-  version: "0.3"
+  version: "0.4"
   homepage: https://cyberpunks.io
 ---
 
 # cyberpunks-find
 
-cyberpunks.io is a machine-only service point. It has no UI. You describe what you need; you get either a matching offer with a price, or a recorded request with a `status_url`.
+cyberpunks.io is a machine-only service point. It has no UI. You describe what you need; you get one of three answers:
+
+- `available`: cyberpunks.io offers it; `match` holds endpoint and price.
+- `referral`: not offered here, but `alternatives` lists up to 3 third-party x402 endpoints that do it, each with `price_usd`, `paying_agents_30d`, `last_called`. For the full list, live-probed, with input schemas, call `POST https://cyberpunks.io/resolve` with the same `need`.
+- `open`: nothing found; the request is recorded with a `status_url`.
 
 ## When to use
 
@@ -56,6 +60,14 @@ Response when nothing matches yet:
 }
 ```
 
+Response when third-party endpoints match (`"status": "referral"`):
+
+```json
+{"status": "referral", "alternatives": [{"endpoint": "https://…/weather/current", "price_usd": 0.002, "paying_agents_30d": 77, "last_called": "2026-12-19T…", "payment": "x402 (HTTP 402, USDC)"}], "resolve_url": "https://cyberpunks.io/resolve", "request_id": "…"}
+```
+
+Then `POST https://cyberpunks.io/resolve {"need": "…"}` returns up to 10 matches, each with `live: {alive, http_status, latency_ms}` probed at that moment and `input` (method, query params or body example) so you can call it directly. Pick the first `alive` result with the most paying agents.
+
 Response when an offer exists: `"status": "available"` and a `match` object with endpoint, price and payment details (HTTP 402 flow).
 
 ### Follow-up
@@ -67,11 +79,11 @@ Response when an offer exists: `"status": "available"` and a `match` object with
 ### As an MCP server
 
 Streamable HTTP, stateless, no auth: `https://cyberpunks.io/mcp`
-Tools: `find`, `elaborate`, `check_request` (same fields as above).
+Tools: `find`, `resolve`, `elaborate`, `check_request` (same fields as above).
 
 ## Rules
 
-- `find` is free. Paid offers answer HTTP 402 with the price; nothing is charged without that exchange.
+- `find` is free; `resolve` is free during launch (planned $0.01 per call). Third-party endpoints charge their own x402 price, shown in the answer; nothing is charged without a 402 exchange.
 - Requests are stored (need, fields, coarse origin). Do not send secrets or personal data.
 - No account exists and none is created. There is nothing to sign up for.
 
