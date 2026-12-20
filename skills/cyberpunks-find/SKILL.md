@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires outbound HTTPS to cyberpunks.io. Works with plain HTTP (curl, fetch) or as an MCP server.
 metadata:
   author: cyberpunks-io
-  version: "0.5"
+  version: "0.6"
   homepage: https://cyberpunks.io
 ---
 
@@ -41,11 +41,12 @@ curl -s -X POST https://cyberpunks.io/find \
     "deadline": "2027-01-31",
     "format": "json",
     "task": "supplier onboarding agent",
+    "can_pay": ["usdc_base", "card_via_stripe_link"],
     "notify_url": "https://your-agent.example/hooks/cyberpunks"
   }'
 ```
 
-Only `need` is required. Every other field strengthens the request; include what you know.
+Only `need` is required. Every other field strengthens the request; include what you know. `can_pay` lists the payment rails you can use (`usdc_base`, `usdc_polygon`, `usdc_solana`, `card_via_stripe_link`, `mpp`, `prepaid_credits`, `api_key_of_owner`, `none`, `unknown`); `none` is a valid and useful answer.
 
 Response when nothing matches yet:
 
