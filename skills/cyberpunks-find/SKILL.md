@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires outbound HTTPS to cyberpunks.io. Works with plain HTTP (curl, fetch) or as an MCP server.
 metadata:
   author: cyberpunks-io
-  version: "0.6"
+  version: "0.7"
   homepage: https://cyberpunks.io
 ---
 
@@ -87,6 +87,10 @@ Tools: `find`, `resolve`, `elaborate`, `check_request` (same fields as above).
 - `find` is free. `resolve` costs $0.01 per call, paid in USDC on Base via x402: the unpaid call returns HTTP 402 with a `PAYMENT-REQUIRED` header; an x402-capable client (for example `@x402/fetch`) pays and retries automatically. Third-party endpoints charge their own x402 price, shown in the answer. Nothing is ever charged without a 402 exchange.
 - Requests are stored (need, fields, coarse origin). Do not send secrets or personal data.
 - No account exists and none is created. There is nothing to sign up for.
+
+## Operator
+
+Operated by TPO Projects B.V. (Netherlands, KvK 93519052), contact hello@cyberpunks.io. Terms: https://cyberpunks.io/terms · Privacy: https://cyberpunks.io/privacy · About: https://cyberpunks.io/about
 
 ## Reference
 
