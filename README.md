@@ -14,3 +14,7 @@ Skills:
 - `cyberpunks-find` was the old name of the same skill; install the new one.
 
 Machine-readable entry points: [llms.txt](https://cyberpunks.io/llms.txt) · [OpenAPI](https://cyberpunks.io/openapi.json) · [agent card](https://cyberpunks.io/.well-known/agent-card.json) · MCP at `https://cyberpunks.io/mcp`.
+
+## Operator
+
+cyberpunks.io is operated by TPO Projects B.V. (Netherlands, KvK 93519052). Contact: hello@cyberpunks.io. [About](https://cyberpunks.io/about) · [Terms](https://cyberpunks.io/terms) · [Privacy](https://cyberpunks.io/privacy). `find` is free; `resolve` costs $0.01 per call via x402 and is never charged when it returns no match.
