@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires outbound HTTPS to cyberpunks.io. Works with plain HTTP (curl, fetch) or as an MCP server.
 metadata:
   author: cyberpunks-io
-  version: "0.7"
+  version: "0.8"
   homepage: https://cyberpunks.io
 ---
 
