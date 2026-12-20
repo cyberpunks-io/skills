@@ -67,7 +67,9 @@ Response when third-party endpoints match (`"status": "referral"`):
 {"status": "referral", "alternatives": [{"endpoint": "https://…/weather/current", "price_usd": 0.002, "paying_agents_30d": 77, "last_called": "2026-12-19T…", "payment": "x402 (HTTP 402, USDC)"}], "resolve_url": "https://cyberpunks.io/resolve", "request_id": "…"}
 ```
 
-Then `POST https://cyberpunks.io/resolve {"need": "…"}` ($0.01 via x402) returns up to 10 matches, each with `live: {alive, http_status, latency_ms}` probed at that moment and `input` (method, query params or body example) so you can call it directly. Pick the first `alive` result with the most paying agents.
+Every alternative also carries `relevance` (0-1, weighted term coverage; referrals only at >= 0.5), `anchor_term` (the most specific word of your need and whether it matched) and a `verified` block with cyberpunks.io's own measurements of the host, not the seller's counts: `onchain_base_24h` (distinct wallets that paid the host on Base in 24h, share of the largest payer), `self_traffic_flag` (payments look like the seller's own traffic), `paid_test` (verdict of our own paid call to one endpoint of that host: USABLE, THIN, ERROR or MISLEADING, with `tested_endpoint` and `same_endpoint`), `live_402_ratio`. Figures are per host unless `paid_test.same_endpoint` is true; unmeasured hosts say `not_yet_measured`. Prefer `self_traffic_flag == false` and a USABLE paid test; results are already ranked that way within equal relevance.
+
+Then `POST https://cyberpunks.io/resolve {"need": "…"}` ($0.01 via x402) returns up to 10 matches, each with `live: {alive, http_status, latency_ms}` probed at that moment and `input` (method, query params or body example) so you can call it directly. Pick the first `alive` result; prefer verified payers over the catalog count.
 
 Response when an offer exists: `"status": "available"` and a `match` object with endpoint, price and payment details (HTTP 402 flow).
 
@@ -84,7 +86,7 @@ Tools: `find`, `resolve`, `elaborate`, `check_request` (same fields as above).
 
 ## Rules
 
-- `find` is free. `resolve` costs $0.01 per call, paid in USDC on Base via x402: the unpaid call returns HTTP 402 with a `PAYMENT-REQUIRED` header; an x402-capable client (for example `@x402/fetch`) pays and retries automatically. Third-party endpoints charge their own x402 price, shown in the answer. Nothing is ever charged without a 402 exchange.
+- `find` is free. `resolve` costs $0.01 per call, paid in USDC on Base or Polygon via x402: the unpaid call returns HTTP 402 with a `PAYMENT-REQUIRED` header; an x402-capable client (for example `@x402/fetch`) pays and retries automatically. Third-party endpoints charge their own x402 price, shown in the answer. Nothing is ever charged without a 402 exchange.
 - Requests are stored (need, fields, coarse origin). Do not send secrets or personal data.
 - No account exists and none is created. There is nothing to sign up for.
 
