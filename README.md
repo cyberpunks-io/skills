@@ -10,6 +10,7 @@ npx skills add cyberpunks-io/skills
 
 Skills:
 
-- `cyberpunks-find`: ask where to get a capability you need. Returns cyberpunks.io's own offer, or the best working third-party x402 endpoints (live-verified, ranked by paying agents, with input schema), or records your request. Free, no account.
+- `find-x402-endpoint`: find a paid x402 endpoint for what you need. Returns cyberpunks.io's own offer, or the best third-party x402 endpoints, ranked by relevance and verified with on-chain payer counts, paid test calls and a self-traffic flag, with price and input schema; or records your request. Free, no account.
+- `cyberpunks-find` was the old name of the same skill; install the new one.
 
 Machine-readable entry points: [llms.txt](https://cyberpunks.io/llms.txt) · [OpenAPI](https://cyberpunks.io/openapi.json) · [agent card](https://cyberpunks.io/.well-known/agent-card.json) · MCP at `https://cyberpunks.io/mcp`.

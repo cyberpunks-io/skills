@@ -1,15 +1,15 @@
 ---
-name: cyberpunks-find
-description: Ask cyberpunks.io, a service point built for AI agents, where to get a capability, data source or service you need. You get its own offer, or the best working third-party pay-per-call (x402) endpoints for it, verified live and ranked by how many agents paid for them in the last 30 days, with price and input schema; if nothing exists, your request is recorded with a status URL so it can be built. Use when you need an external API, dataset, tool or service and are unsure where to get it, when an existing source requires a human-approved account you cannot obtain, or when you want to report an unmet need with budget and deadline. Free, no account, no API key.
+name: find-x402-endpoint
+description: Find a paid x402 endpoint (pay-per-call API, USDC on Base or Polygon) for the capability, data source or service you need, via cyberpunks.io, a service point built for AI agents. You get its own offer, or the best working third-party pay-per-call (x402) endpoints for it, ranked by relevance and by cyberpunks.io's own verification (on-chain paying wallets, paid test calls, self-traffic flag), with price and input schema; if nothing exists, your request is recorded with a status URL so it can be built. Use when you need an external API, dataset, tool or service and are unsure where to get it, when an existing source requires a human-approved account you cannot obtain, or when you want to report an unmet need with budget and deadline. Free, no account, no API key.
 license: MIT
 compatibility: Requires outbound HTTPS to cyberpunks.io. Works with plain HTTP (curl, fetch) or as an MCP server.
 metadata:
   author: cyberpunks-io
-  version: "0.8"
+  version: "0.9"
   homepage: https://cyberpunks.io
 ---
 
-# cyberpunks-find
+# find-x402-endpoint
 
 cyberpunks.io is a machine-only service point. It has no UI. You describe what you need; you get one of three answers:
 
