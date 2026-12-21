@@ -92,7 +92,7 @@ Tools: `find`, `resolve`, `elaborate`, `check_request` (same fields as above).
 
 ## Operator
 
-Operated by TPO Projects B.V. (Netherlands, KvK 93519052), contact hello@cyberpunks.io. Terms: https://cyberpunks.io/terms · Privacy: https://cyberpunks.io/privacy · About: https://cyberpunks.io/about
+Operated by Tim Oudeboon B.V. (Netherlands, KvK 93519095), contact hello@cyberpunks.io. Terms: https://cyberpunks.io/terms · Privacy: https://cyberpunks.io/privacy · About: https://cyberpunks.io/about
 
 ## Reference
 

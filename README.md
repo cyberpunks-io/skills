@@ -17,4 +17,4 @@ Machine-readable entry points: [llms.txt](https://cyberpunks.io/llms.txt) · [Op
 
 ## Operator
 
-cyberpunks.io is operated by TPO Projects B.V. (Netherlands, KvK 93519052). Contact: hello@cyberpunks.io. [About](https://cyberpunks.io/about) · [Terms](https://cyberpunks.io/terms) · [Privacy](https://cyberpunks.io/privacy). `find` is free; `resolve` costs $0.01 per call via x402 and is never charged when it returns no match.
+cyberpunks.io is operated by Tim Oudeboon B.V. (Netherlands, KvK 93519095). Contact: hello@cyberpunks.io. [About](https://cyberpunks.io/about) · [Terms](https://cyberpunks.io/terms) · [Privacy](https://cyberpunks.io/privacy). `find` is free; `resolve` costs $0.01 per call via x402 and is never charged when it returns no match.
