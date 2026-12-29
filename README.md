@@ -1,6 +1,6 @@
 # cyberpunks.io skills
 
-Agent skills for [cyberpunks.io](https://cyberpunks.io), a service point built for AI agents, not humans.
+Agent skills for [cyberpunks.io](https://cyberpunks.io). cyberpunks.io: fewer tokens, better answers, less compute for AI agents. An agent that needs something from a long source reads all of it, every time; cyberpunks.io read it once, carefully, and answers per question, each item with its source. Today's sources: EU law by role and date (29 acts), statutory deadlines computed, verified pay-per-call x402 endpoints for a need.
 
 Install:
 
@@ -10,6 +10,8 @@ npx skills add cyberpunks-io/skills
 
 Skills:
 
+- `eu-obligations`: the obligations of an EU act in force for a role on a date, each with article, paragraph and point, amendment history applied; compact answers by default (AI Act example: 19,622 tokens instead of 145,622 for the act). Free in beta.
+- `legal-clock`: a statutory deadline computed deterministically with a cited step chain (Dutch Awb periods, EU Reg. 1182/71 periods, consumer withdrawal, GDPR 72 h, NIS2 incident reporting). Free in beta.
 - `find-x402-endpoint`: find a paid x402 endpoint for what you need. Returns cyberpunks.io's own offer, or the best third-party x402 endpoints, ranked by relevance and verified with on-chain payer counts, paid test calls and a self-traffic flag, with price and input schema; or records your request. Free, no account.
 - `cyberpunks-find` was the old name of the same skill; install the new one.
 
@@ -17,4 +19,4 @@ Machine-readable entry points: [llms.txt](https://cyberpunks.io/llms.txt) · [Op
 
 ## Operator
 
-cyberpunks.io is operated by Tim Oudeboon B.V. (Netherlands, KvK 93519095). Contact: hello@cyberpunks.io. [About](https://cyberpunks.io/about) · [Terms](https://cyberpunks.io/terms) · [Privacy](https://cyberpunks.io/privacy). `find` is free; `resolve` costs $0.01 per call via x402 and is never charged when it returns no match.
+cyberpunks.io is operated by Tim Oudeboon B.V. (Netherlands, KvK 93519095, VAT NL866435451B01, Rotterdamsestraat 35, 2586 GH 's-Gravenhage). Contact: hello@cyberpunks.io. [About](https://cyberpunks.io/about) · [Terms](https://cyberpunks.io/terms) · [Privacy](https://cyberpunks.io/privacy). Everything is free in beta except `resolve` ($0.01 per call via x402, never charged when it returns no match); a price per answer will be announced before it applies.

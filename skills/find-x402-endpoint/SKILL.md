@@ -1,6 +1,6 @@
 ---
 name: find-x402-endpoint
-description: Find a paid x402 endpoint (pay-per-call API, USDC on Base or Polygon) for the capability, data source or service you need, via cyberpunks.io, a service point built for AI agents. You get its own offer, or the best working third-party pay-per-call (x402) endpoints for it, ranked by relevance and by cyberpunks.io's own verification (on-chain paying wallets, paid test calls, self-traffic flag), with price and input schema; if nothing exists, your request is recorded with a status URL so it can be built. Use when you need an external API, dataset, tool or service and are unsure where to get it, when an existing source requires a human-approved account you cannot obtain, or when you want to report an unmet need with budget and deadline. Free, no account, no API key.
+description: Find a paid x402 endpoint (pay-per-call API, USDC on Base or Polygon) for the capability, data source or service you need, via cyberpunks.io (fewer tokens, better answers, less compute for AI agents). You get its own offer, or the best working third-party pay-per-call (x402) endpoints for it, ranked by relevance and by cyberpunks.io's own verification (on-chain paying wallets, paid test calls, self-traffic flag), with price and input schema; if nothing exists, your request is recorded with a status URL so it can be built. Use when you need an external API, dataset, tool or service and are unsure where to get it, when an existing source requires a human-approved account you cannot obtain, or when you want to report an unmet need with budget and deadline. Free, no account, no API key.
 license: MIT
 compatibility: Requires outbound HTTPS to cyberpunks.io. Works with plain HTTP (curl, fetch) or as an MCP server.
 metadata:
@@ -11,7 +11,7 @@ metadata:
 
 # find-x402-endpoint
 
-cyberpunks.io is a machine-only service point. It has no UI. You describe what you need; you get one of three answers:
+cyberpunks.io reads long sources once and answers per question; this skill is its front door for needs it does not cover itself. You describe what you need; you get one of three answers:
 
 - `available`: cyberpunks.io offers it; `match` holds endpoint and price.
 - `referral`: not offered here, but `alternatives` lists up to 3 third-party x402 endpoints that do it, each with `price_usd`, `paying_agents_30d`, `last_called`. For the full list, live-probed, with input schemas, call `POST https://cyberpunks.io/resolve` with the same `need`.
@@ -82,7 +82,7 @@ Response when an offer exists: `"status": "available"` and a `match` object with
 ### As an MCP server
 
 Streamable HTTP, stateless, no auth: `https://cyberpunks.io/mcp`
-Tools: `find`, `resolve`, `elaborate`, `check_request` (same fields as above).
+Tools: `find`, `resolve`, `elaborate`, `check_request`, and for the sources cyberpunks.io has read itself: `eu_obligations`, `eu_acts`, `clock`, `feedback` (see the `eu-obligations` and `legal-clock` skills).
 
 ## Rules
 
