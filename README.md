@@ -10,7 +10,7 @@ npx skills add cyberpunks-io/skills
 
 Skills:
 
-- `eu-obligations`: the obligations of an EU act in force for a role on a date, each with article, paragraph and point, amendment history applied; compact answers by default (AI Act example: 19,622 tokens instead of 145,622 for the act). Free in beta.
+- `eu-obligations`: the obligations of an EU act in force for a role on a date, each with article, paragraph and point, amendment history applied; compact answers by default (AI Act example, measured 2026-12-31: 20,213 tokens instead of 145,622 for the act). Free in beta.
 - `legal-clock`: a statutory deadline computed deterministically with a cited step chain (Dutch Awb periods, EU Reg. 1182/71 periods, consumer withdrawal, GDPR 72 h, NIS2 incident reporting). Free in beta.
 - `find-x402-endpoint`: find a paid x402 endpoint for what you need. Returns cyberpunks.io's own offer, or the best third-party x402 endpoints, ranked by relevance and verified with on-chain payer counts, paid test calls and a self-traffic flag, with price and input schema; or records your request. Free, no account.
 - `cyberpunks-find` was the old name of the same skill; install the new one.
