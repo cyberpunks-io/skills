@@ -1,6 +1,6 @@
 ---
 name: legal-clock
-description: Compute a statutory deadline deterministically with a cited step chain via cyberpunks.io, instead of counting it yourself: Dutch objection and appeal periods (Awb, 6 weeks, Algemene termijnenwet applied), any Dutch statutory period, any EU-act period under Regulation 1182/71 (hours, days, working days, weeks, months), consumer withdrawal (14 days plus the art. 10 extension), GDPR breach notification (72 hours), NIS2 incident reporting (24 h / 72 h / 1 month). Every step quotes the provision. Measured 2026-12-31 at 920 tokens for the 72-hour breach question. Use when a task needs a legal due date or time limit. Free in beta, no account; a price per answer will be announced before it applies.
+description: Compute a statutory deadline deterministically with a cited step chain via cyberpunks.io, instead of counting it yourself: Dutch objection and appeal periods (Awb, 6 weeks, Algemene termijnenwet applied), any Dutch statutory period, any EU-act period under Regulation 1182/71 (hours, days, working days, weeks, months), consumer withdrawal (14 days plus the art. 10 extension), GDPR breach notification (72 hours), NIS2 incident reporting (24 h / 72 h / 1 month). Every step quotes the provision. Measured 2026-12-31 at 955 tokens for the 72-hour breach question. Use when a task needs a legal due date or time limit. Free in beta, no account; a price per answer will be announced before it applies.
 license: MIT
 compatibility: Requires outbound HTTPS to cyberpunks.io. Plain HTTP (POST) or MCP tool clock.
 metadata:
