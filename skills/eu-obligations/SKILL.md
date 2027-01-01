@@ -31,7 +31,7 @@ Do not use it as legal advice; every item carries its reference so the source ca
 curl -s "https://cyberpunks.io/eu/obligations?celex=32024R1689&role=provider%20of%20high-risk%20ai%20system&on=2027-12-15&classification=annex_iii"
 ```
 
-Parameters: `celex` (required), `role`, `on` (YYYY-MM-DD or `all`), `classification` (AI Act high-risk route: `annex_iii` or `annex_i`), `since` (only what changed since a date), `full=1` (the full form with every source text, about 4.4× the tokens).
+Across acts: omit `celex` and give `role` to get every act that carries that literal canonical role in one answer (`between=D1..D2` for what starts/stops/changes in a window; `limit`/`offset` to page). Parameters: `celex` (required for a single act), `role`, `on` (YYYY-MM-DD or `all`), `classification` (AI Act high-risk route: `annex_iii` or `annex_i`), `since` (only what changed since a date), `full=1` (the full form with every source text, about 4.4× the tokens).
 
 The answer carries `count`, `obligations[]` (id, role, action, conditions, deadline, ref {art, para, point}, applies_from, penalty), `excluded` with reasons, `coverage` (source version, amendments applied, sample check, `national.NL` for directives) and `tokens_estimate`. Prohibitions and rights of the same act: `/eu/prohibitions` and `/eu/rights`.
 
