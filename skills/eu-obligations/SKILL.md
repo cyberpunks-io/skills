@@ -28,7 +28,7 @@ Do not use it as legal advice; every item carries its reference so the source ca
 3. Ask:
 
 ```bash
-curl -s "https://cyberpunks.io/eu/obligations?celex=32024R1689&role=provider%20of%20high-risk%20ai%20system&on=2027-12-15&classification=annex_iii"
+curl -s "https://cyberpunks.io/eu/obligations?celex=32024R1689&role=provider%20of%20high-risk%20ai%20system&on=2027-12-17&classification=annex_iii"
 ```
 
 Across acts: omit `celex` and give `role` to get every act that carries that literal canonical role in one answer (`between=D1..D2` for what starts/stops/changes in a window; `limit`/`offset` to page). Parameters: `celex` (required for a single act), `role`, `on` (YYYY-MM-DD or `all`), `classification` (AI Act high-risk route: `annex_iii` or `annex_i`), `since` (only what changed since a date), `full=1` (the full form with every source text, about 4.4× the tokens).
