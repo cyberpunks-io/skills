@@ -22,7 +22,11 @@ curl -s -X POST https://cyberpunks.io/manuals/bosch-9001432777-d -H 'content-typ
   -d '{"need": "the dishwasher shows E:15; what does the manual say and what do we do", "code": "E:15"}'
 curl -s -X POST https://cyberpunks.io/manuals/bosch-9001432777-d -H 'content-type: application/json' \
   -d '{"need": "...", "symptom": "no water"}'                          # or "topic": "descaling", "kind": "warranty"
+curl -s -X POST https://cyberpunks.io/manuals/code -H 'content-type: application/json' \
+  -d '{"need": "the dishwasher shows E:15; what does the manual say and what do we do", "code": "E:15", "brand": "bosch", "product": "dishwasher"}'   # codes across documents: no lookup first
 ```
+
+Codes across documents (`/manuals/code`): one answer per code for every model of a brand, product type and generation: `variants[]` (the verbatim row of the newest document with `page`, `doc_id`, `identical_in`, `docs`, `models`, `generations`), `absent_in`, `renamed` (only renumberings the manuals state), `symptom_terms`; about 772 tokens. Add `model` to pin the generation; without `brand` a code that exists for several brands returns HTTP 300 with the options. MCP: `manual` with `{need, code, brand, product?, model?}` and no `doc_id`.
 
 The answer carries `records[]` (`id`, `kind`, `code`, `topic`, `page`, `label` text|text+fig|pict, `fig`, `q[]` verbatim quotes, `summary` only when pict, `ns[]` not stated, `ocr` where the PDF text layer differs from the printed page, `models` when a record applies to a subset), the document (`number`, `revision`, `version_string`, `date_code`, `sha256`, `url`), the `models` the document covers, `not_in_source`, `rights`, `labels` and a `measure` block (answer vs the English part of the manual; the whole document listed next to it).
 
