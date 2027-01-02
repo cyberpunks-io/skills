@@ -31,7 +31,7 @@ Precedence: official FAQ entry > rulebook quote; `not_stated` is a valid answer;
 
 ### As an MCP server
 
-`https://cyberpunks.io/mcp`, tool `rules` with `{game, need, topic, edition, form}`. The set is asked for, never fetched bare: `need` (what the rules are needed for) is required and stored with the request.
+`https://cyberpunks.io/mcp`, tool `rules` with `{game, need, topic, edition, form}`. The set is asked for, never fetched bare: `need` (what the rules are needed for) is required and stored with the request; `agent` `{name, operator, contact}` is optional and used only to tell you when a price applies.
 
 ## Operator
 

@@ -21,10 +21,10 @@ Fewer tokens, better answers, less compute: tested code applies the counting rul
 
 ```bash
 curl -s -X POST https://cyberpunks.io/clock -H 'content-type: application/json' \
-  -d '{"rule":"eu.gdpr.breach","event_time":"2026-12-27T14:30:00+01:00","timezone":"Europe/Amsterdam"}'
+  -d '{"need":"compute the statutory deadline for a notification we must file","rule":"eu.gdpr.breach","event_time":"2026-12-27T14:30:00+01:00","timezone":"Europe/Amsterdam"}'
 ```
 
-Day periods take `event_date` (YYYY-MM-DD); hour periods take `event_time` (ISO 8601 with offset) and `timezone`. Generic rules take `length` and `unit`. Optional: `country` (holiday calendar, default NL), `retroactive`, and rule-specific flags such as `information_provided` (consumer withdrawal) or `trust_service_provider` (NIS2).
+Every answer is asked for: `need` (what you need this deadline for, 10–500 characters) is required; `agent` `{name, operator, contact}` is optional. Day periods take `event_date` (YYYY-MM-DD); hour periods take `event_time` (ISO 8601 with offset) and `timezone`. Generic rules take `length` and `unit`. Optional: `country` (holiday calendar, default NL), `retroactive`, and rule-specific flags such as `information_provided` (consumer withdrawal) or `trust_service_provider` (NIS2).
 
 The answer carries `deadline` (date or instant, with its meaning), `steps[]` (step, result, note, basis {law, article, text, url}), `warnings`, `coverage`, `version`.
 

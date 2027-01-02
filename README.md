@@ -10,6 +10,8 @@ npx skills add cyberpunks-io/skills
 
 Skills:
 
+Every answer is asked for, never fetched bare: POST with `{need, agent?, ...parameters}`; a GET on an answer path returns the exact POST to send. One envelope for every skill below.
+
 - `eu-obligations`: the obligations of an EU act in force for a role on a date, each with article, paragraph and point, amendment history applied; compact answers by default (AI Act example, measured 2027-01-02: 23,120 tokens instead of 182,504 for the act). Free in beta.
 - `game-rules`: the complete rules of a board, card or tabletop game as verbatim quotes from the official rulebook with page and edition, official FAQ attached to the rule it modifies, edition differences and not_stated; 11 games (Catan, Pandemic, Root, Wingspan, Monopoly, UNO, Carcassonne, Ticket to Ride, D&D SRD, chess, poker); Catan measured 2027-01-02: 15,062 tokens for the complete set against 18,554 for the rulebook. Free in beta.
 - `legal-clock`: a statutory deadline computed deterministically with a cited step chain (Dutch Awb periods, EU Reg. 1182/71 periods, consumer withdrawal, GDPR 72 h, NIS2 incident reporting). Free in beta.
