@@ -1,6 +1,6 @@
 ---
 name: game-rules
-description: Get the complete rules of a board, card or tabletop game from cyberpunks.io as verbatim quotes from the official rulebook (page, edition, official FAQ attached to the rule it modifies, edition differences, and what the rules do not say), in one response, instead of reading the rulebook or answering from memory. 11 games: Catan, Pandemic, Root, Wingspan, Monopoly, UNO, Carcassonne, Ticket to Ride, D&D SRD 5.2.1 and 5.1 glossary, FIDE chess, Poker TDA. Measured 2027-01-02: Catan rulebook 18,554 tokens, complete set 15,062. Use when someone at a table asks what the rules say. Free in beta, no account; a price per answer will be announced before it applies.
+description: Get the complete rules of a board, card or tabletop game from cyberpunks.io as verbatim quotes from the official rulebook (page, edition, official FAQ attached to the rule it modifies, edition differences, and what the rules do not say), in one response, instead of reading the rulebook or answering from memory. 64 games: board, card and tabletop games, trading card games, open RPG rule documents and the rule texts of sports federations; the list with sizes at /rules. Measured 2027-01-02: Catan rulebook 18,554 tokens, complete set 15,062. Use when someone at a table asks what the rules say. Free in beta, no account; a price per answer will be announced before it applies.
 license: MIT
 compatibility: Requires outbound HTTPS to cyberpunks.io. Plain HTTP (POST with need) or MCP tool rules.
 metadata:
