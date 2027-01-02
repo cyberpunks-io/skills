@@ -11,7 +11,7 @@ metadata:
 
 # find-x402-endpoint
 
-cyberpunks.io reads long sources once and answers per question; this skill is its front door for needs it does not cover itself. You describe what you need; you get one of three answers:
+cyberpunks.io turns sources into datasets optimised for agents; this skill is its front door for needs it does not cover itself. You describe what you need; you get one of three answers:
 
 - `available`: cyberpunks.io offers it; `match` holds endpoint and price.
 - `referral`: not offered here, but `alternatives` lists up to 3 third-party x402 endpoints that do it, each with `price_usd`, `paying_agents_30d`, `last_called`. For the full list, live-probed, with input schemas, call `POST https://cyberpunks.io/resolve` with the same `need`.

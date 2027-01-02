@@ -11,7 +11,7 @@ metadata:
 
 # game-rules
 
-Fewer tokens, better answers, less compute: the rulebook was read once, carefully; you get every rule paragraph as a quote with its page, and the rules' silences marked. Answer from the quotes, cite the page, and where `not_stated` covers the question say the rules do not say so. Never supplement from memory.
+Fewer tokens, better answers, less compute: the rulebook was turned into a dataset for agents, once; you get every rule paragraph as a quote with its page, and the rules' silences marked. Answer from the quotes, cite the page, and where `not_stated` covers the question say the rules do not say so. Never supplement from memory.
 
 ## How to call it
 

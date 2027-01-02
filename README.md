@@ -1,6 +1,6 @@
 # cyberpunks.io skills
 
-Agent skills for [cyberpunks.io](https://cyberpunks.io). cyberpunks.io: fewer tokens, better answers, less compute for AI agents. An agent that needs something from a long source reads all of it, every time; cyberpunks.io read it once, carefully, and answers per question, each item with its source. Today's sources: EU law by role and date (29 acts), statutory deadlines computed, verified pay-per-call x402 endpoints for a need.
+Agent skills for [cyberpunks.io](https://cyberpunks.io). cyberpunks.io: fewer tokens, better answers, less compute for AI agents. An agent that needs something from a source reads all of it, every time; cyberpunks.io does that work once and turns the source into a dataset optimised for agents: all the information, at a fraction of the cost. Today's sources: EU law by role and date (29 acts), statutory deadlines computed, verified pay-per-call x402 endpoints for a need.
 
 Install:
 
